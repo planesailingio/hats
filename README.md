@@ -528,6 +528,10 @@ and rewrites it whenever anything changes.
   by itself: VS Code's switch command always asks, and offers no API to a
   profile.
 
+  The same extension also labels the folders of a multi-root workspace
+  `repo@branch`, so that worktrees of several repositories can be told apart;
+  that is described in [its own README](vscode/hats/README.md#folder-labels).
+
 Worth knowing:
 
 - A folder that is already open in a window is only focused, so its profile

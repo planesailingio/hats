@@ -78,8 +78,14 @@ jobs:
           if [ ${#files[@]} -eq 0 ]; then echo "no shell scripts yet"; exit 0; fi
           printf 'checking %s\n' "${files[@]}"
           shellcheck -S warning -e SC1090,SC1091 "${files[@]}"
-      - name: extension.js parses
-        run: node --check vscode/hats/extension.js
+      - name: The extension parses
+        run: |
+          for file in vscode/hats/*.js; do
+            echo "checking $file"
+            node --check "$file"
+          done
+      - name: The extension's tests pass
+        run: node --test vscode/hats/test/*.test.js
 
   # The tap script renders a formula from released artefacts. Nothing here
   # touches the tap: it stops before the push.

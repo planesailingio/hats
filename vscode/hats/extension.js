@@ -11,6 +11,9 @@
 // settings, which `hats` writes when it creates the profile. The folder's hat
 // is the same setting in `.vscode/settings.json`. `inspect()` keeps the two
 // apart even though the folder's value would otherwise win.
+//
+// Separately, and nothing to do with profiles, it labels the folders of a
+// multi-root workspace `repo@branch`: see worktreeLabels.js.
 
 const vscode = require('vscode');
 const { execFile } = require('child_process');
@@ -22,6 +25,7 @@ const SKIP_FOLDER = 'hats.skipFolder';
 const SKIP_MISSING = 'hats.skipMissingProfiles';
 
 const fs = require('fs');
+const worktreeLabels = require('./worktreeLabels');
 
 let log;
 let status;
@@ -45,7 +49,10 @@ function activate(context) {
         check(context);
       }
     }),
-    vscode.workspace.onDidChangeWorkspaceFolders(() => {
+    vscode.workspace.onDidChangeWorkspaceFolders((e) => {
+      // A folder that was only renamed arrives with both lists empty, which
+      // is what every relabel looks like. The hat has not changed.
+      if (!e.added.length && !e.removed.length) return;
       check(context);
       warnDetectedHat();
     }),
@@ -55,6 +62,7 @@ function activate(context) {
   check(context);
   checkProfilesExist(context);
   warnDetectedHat();
+  worktreeLabels.register(context, log);
 }
 
 /** The hat this window's profile is for, and the one its folder asks for. */

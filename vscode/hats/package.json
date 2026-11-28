@@ -1,8 +1,8 @@
 {
   "name": "hats",
   "displayName": "hats",
-  "description": "Keeps a window's VS Code profile in step with the hat its folder belongs to.",
-  "version": "0.2.0",
+  "description": "Keeps a window's VS Code profile in step with the hat its folder belongs to, and labels workspace folders repo@branch.",
+  "version": "0.3.0",
   "publisher": "planesailingio",
   "license": "MIT",
   "engines": {
@@ -24,6 +24,18 @@
           "scope": "resource",
           "default": "",
           "markdownDescription": "The hat this belongs to.\n\nIn a **profile's** settings, written by `hats`, it names the hat the profile is for. In a **folder's** `.vscode/settings.json` it names the hat the folder should be opened with; when the two differ, hats offers to switch profile."
+        },
+        "hats.worktreeLabels.enabled": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "markdownDescription": "In a multi-root workspace, label each folder that is the root of a git repository with its repository and branch, and keep the label in step with the branch. The label is the folder's `name` in the workspace file.\n\nTurning this off puts the folders back to their own names."
+        },
+        "hats.worktreeLabels.format": {
+          "type": "string",
+          "scope": "window",
+          "default": "${repo}@${branch}",
+          "markdownDescription": "The label for a git folder. `${repo}` is the repository, named after the directory its worktrees share; `${branch}` is the checked-out branch, or a short commit when HEAD is detached; `${folder}` is the folder's own name."
         }
       }
     },
@@ -36,6 +48,11 @@
       {
         "command": "hats.setProfileHat",
         "title": "Set This Profile's Hat...",
+        "category": "hats"
+      },
+      {
+        "command": "hats.relabelFolders",
+        "title": "Re-apply Folder Labels",
         "category": "hats"
       }
     ]
